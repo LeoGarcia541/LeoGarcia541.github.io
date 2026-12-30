@@ -27,7 +27,7 @@ var url=kind==='tel'?'tel:+1'+num:'sms:+1'+num+(body?'&body='+encodeURIComponent
 var go=document.getElementById('go');
 if(num.length===10){go.href=url;go.textContent=kind==='tel'?'Call':'Send text';
   document.getElementById('who').textContent=num.slice(0,3)+'-'+num.slice(3,6)+'-'+num.slice(6);
-  document.getElementById('msg').textContent=body;location.href=url}
+  document.getElementById('msg').textContent=body;if(!/[?&]a=0(&|$)/.test(location.search))location.href=url}
 else{go.style.display='none';document.getElementById('msg').textContent='Open this from the lead desk.'}
 </script>
 </body>
